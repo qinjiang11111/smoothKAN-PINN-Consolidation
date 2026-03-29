@@ -1,13 +1,12 @@
 # smoothKAN-PINN-Consolidation
 ### Overview
-This repository contains the source code for the paper:  
-**"An Interpretable Physics-Informed Kolmogorov-Arnold Network for State-Dependent Consolidation Analysis of Soft Soil based on the Duncan-Chang Model"**  
+This repository contains the source code for the paper
 
 Authors: Haishan Qin¹, Fei Peng¹, Zihao Hu¹, Yu Zhang¹, Ningjun Jiang¹*  
 (¹ Institute of Geotechnical Engineering, Southeast University, Nanjing, Jiangsu Province 211189, China  
 *Corresponding author: Email: jiangn@seu.edu.cn)  
 
-The code implements a novel interpretable Physics-Informed Kolmogorov-Arnold Network (KAN) framework governed by the Duncan-Chang constitutive model. It addresses the challenges in predicting soft soil settlement due to complex stress-dependent stiffness evolution. Traditional methods struggle with idealized models and sparse data, while standard deep learning lacks transparency and suffers from spectral bias. The architecture uses a SmoothKAN layer with Radial Basis Functions (RBFs) to mitigate spectral bias and extract spatiotemporal features. Benchmarking against the elastoplastic Hardening Soil model validates high-fidelity forward predictions (R² > 0.91) and robust parameter identification (K, Kb) from sparse, noisy data. Interpretability via Principal Component Analysis (PCA) and SHAP confirms the network learns physically consistent representations, including a spatial mode aligning with the power-law stress-stiffness relationship and a temporal mode capturing sigmoidal pore pressure dissipation (R² > 0.98).  
+The code implements a physics-informed Kolmogorov–Arnold Network (KAN) framework for nonlinear consolidation analysis of soft soil based on the Duncan–Chang model. It addresses settlement prediction under stress-dependent stiffness and sparse observations. A SmoothKAN layer with radial basis functions (RBFs) is used to enhance nonlinear feature representation, leading to more stable predictions and balanced accuracy across consolidation stages. The framework supports forward prediction, inverse parameter identification, and long-term settlement reconstruction. Additional analyses (PCA, symbolic fitting, and SHAP) provide supporting evidence of physically consistent learned representations.
 
 This is a demo implementation in PyTorch for training and evaluating the model on a 1D consolidation problem.
 
@@ -64,7 +63,6 @@ If you use this code or model in your research, please cite our paper:
 
 ```bibtex
 @article{qin2025kanpinn,
-  title = {An Interpretable Physics-Informed Kolmogorov-Arnold Network for State-Dependent Consolidation Analysis of Soft Soil based on the Duncan-Chang Model},
   author = {Qin, Haishan and Peng, Fei and Hu, Zihao and Zhang, Yu and Jiang, Ningjun},
   journal = {Computers and Geosciences},
   year = {2025},
